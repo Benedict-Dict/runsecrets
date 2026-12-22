@@ -96,7 +96,7 @@ expect "leak in docker logs" yes "$(leaks docker logs "$id-control")"
 expect "leak in docker commit" yes "$(leaks committed "$id-planted")"
 expect "failed command is not a pass" "command failed" "$(leaks docker inspect "$id-missing")"
 
-docker compose --progress quiet -p "$id-1" -f examples/dockerfile/compose.yaml up -d --build --quiet-build >/dev/null
+docker compose --progress quiet -p "$id-1" -f examples/dockerfile/compose.yaml up -d --build >/dev/null
 expect "leak in docker compose config" no \
   "$(leaks docker compose -f examples/dockerfile/compose.yaml config)"
 check "variant 1, Compose" "$id-1-app-1" app_works
