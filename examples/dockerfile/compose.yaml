@@ -1,0 +1,10 @@
+# Variant 1: runsecrets is copied into the image, so its CMD stays as it is.
+services:
+  app:
+    build: .
+    secrets:
+      - env
+
+secrets:
+  env:
+    file: ../example.env

@@ -1,0 +1,8 @@
+# Allowlist: ignore everything, then re-include build inputs only.
+# Never re-include configs, .env files or secrets.
+**
+!go.mod
+!cmd/
+!cmd/**
+!internal/
+!internal/**

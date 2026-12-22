@@ -1,0 +1,19 @@
+# Variant 2: the image is not changed. Overriding the entrypoint drops the
+# image's own ENTRYPOINT and CMD, so both are repeated here.
+services:
+  db:
+    image: postgres:17
+    entrypoint: ["/runsecrets/runsecrets", "--", "docker-entrypoint.sh"]
+    command: ["postgres"]
+    secrets:
+      - env
+    volumes:
+      - type: image
+        source: runsecrets:local
+        target: /runsecrets
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+
+secrets:
+  env:
+    file: ../example.env
